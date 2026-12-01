@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CRM Builds &amp; Business Integrations | Fail Loudly — Hridoy Rozario</title>
-<meta name="description" content="CRM systems and integrations for service businesses. Zoho, SmartSuite, contracts, invoicing and reporting, with documented handover and failure alerts.">
-<meta property="og:title" content="CRM Builds &amp; Business Integrations — Fail Loudly">
-<meta property="og:description" content="Connect your CRM, contracts, invoicing and reporting. Written scope, published prices and systems that tell you when they break.">
+<title>CRM &amp; Automation Consulting | Fail Loudly</title>
+<meta name="description" content="CRM builds, workflow automation and API integrations for service teams. Work with Hridoy Rozario on Zoho CRM, SmartSuite, Zapier, Make and more.">
+<link rel="canonical" href="https://failloudly.com/">
+<meta property="og:title" content="CRM &amp; Automation Consulting | Fail Loudly">
+<meta property="og:description" content="CRM builds, workflow automation and API integrations for service teams. Work with Hridoy Rozario on Zoho CRM, SmartSuite, Zapier, Make and more.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://failloudly.com">
+<meta property="og:url" content="https://failloudly.com/">
+<meta property="og:site_name" content="Fail Loudly">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://failloudly.com/#website", "name": "Fail Loudly", "url": "https://failloudly.com/", "publisher": {"@id": "https://failloudly.com/#hridoy"}}, {"@type": "Person", "@id": "https://failloudly.com/#hridoy", "name": "Hridoy Anthony Rozario", "jobTitle": "Integration and automation engineer", "url": "https://failloudly.com/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -166,6 +169,8 @@
   /* systems */
   .systems{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(2,1fr)}
   @media(min-width:700px){ .systems{grid-template-columns:repeat(4,1fr)} }
+  .sys a{text-underline-offset:3px}
+  .sys a:hover{color:var(--alert)}
   .sys{background:var(--panel);padding:13px 16px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--ink-dim)}
   .sys i{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none}
 
@@ -247,6 +252,7 @@
     <div class="mark">fail<span>loudly</span></div>
     <nav class="navlinks">
       <a href="#tracks">What I do</a>
+      <a href="/services/">Services</a>
       <a href="#log">Work</a>
       <a href="#maintenance">Monthly support</a>
       <a href="#pricing">Pricing</a>
@@ -295,8 +301,8 @@
     <div class="sec-head"><h2>What these systems do</h2><span class="tag">selected client work</span></div>
     <p class="intro">New builds and integrations, designed around the way a team actually works. Three examples from the full work log below.</p>
     <div class="classes selected-work">
-      <article class="cls"><div class="sev">build · Zoho CRM</div><h3>From pledge to receipt</h3><p>A fundraising pipeline that creates linked donation records, follows up unpaid pledges and issues receipts through Zoho Books.</p><a class="case-link" href="#work-01">Read the build →</a></article>
-      <article class="cls"><div class="sev">build · SmartSuite</div><h3>From sale to production</h3><p>A won sale opens a project. Finishing, inspection and assembly records carry the work through the shop without relying on remembered handoffs.</p><a class="case-link" href="#work-07">Read the build →</a></article>
+      <article class="cls"><div class="sev">build · Zoho CRM</div><h3>From pledge to receipt</h3><p>A fundraising pipeline that creates linked donation records, follows up unpaid pledges and issues receipts through Zoho Books.</p><a class="case-link" href="/work/zoho-pledges/">Read the build →</a></article>
+      <article class="cls"><div class="sev">build · SmartSuite</div><h3>From sale to production</h3><p>A won sale opens a project. Finishing, inspection and assembly records carry the work through the shop without relying on remembered handoffs.</p><a class="case-link" href="/work/smartsuite-production/">Read the build →</a></article>
       <article class="cls"><div class="sev">connect · CRM &amp; billing</div><h3>From signed contract to invoice</h3><p>CRM details populate signature documents. A signed contract creates the customer and draft invoice, with a link back to the original record.</p><a class="case-link" href="#work-09">Read the integration →</a></article>
     </div>
   </section>
@@ -342,6 +348,7 @@
           <div class="field"><span class="k">Result</span><p>Three linked pipelines that hand records to each other. Committing to a pledge creates the donation record with donor, family, campaign and solicitor carried across; it chases itself a week before the due date and marks itself lapsed after thirty days unpaid. Zoho Books issues the receipt.</p></div>
         </div>
         <div class="inc-stack"><span class="chip">Zoho CRM</span><span class="chip">Zoho Books</span><span class="chip">Blueprints</span><span class="chip">Pipeline design</span></div>
+        <p class="inc-stack"><a class="case-link" href="/work/zoho-pledges/">Read the case study →</a></p>
       </details>
       <details id="work-02">
         <summary>
@@ -387,6 +394,7 @@
           <div class="field"><span class="k">Result</span><p>Built the CRM inside the spreadsheet. A dashboard is the only sheet she touches; a button emails a pre-filled intake form, and the submission provisions the Drive folder, merges the contract, writes the link back and advances the record. Contract signed then creates the customer and draft invoice in QuickBooks.</p></div>
         </div>
         <div class="inc-stack"><span class="chip">Google Apps Script</span><span class="chip">Drive / Docs API</span><span class="chip">Zapier</span><span class="chip">QuickBooks</span></div>
+        <p class="inc-stack"><a class="case-link" href="/work/apps-script-client-intake/">Read the case study →</a></p>
       </details>
       <details id="work-05">
         <summary>
@@ -432,6 +440,7 @@
           <div class="field"><span class="k">Result</span><p>Each stage now opens the next. A won sale opens a project carrying scope, drawings and install dates; ready-for-finishing opens a finishing record with its inspection checklist; completing it advances the parent and opens assembly, touch-ups, then photography.</p></div>
         </div>
         <div class="inc-stack"><span class="chip">SmartSuite</span><span class="chip">Linked records</span><span class="chip">Status handoffs</span><span class="chip">Checklists</span></div>
+        <p class="inc-stack"><a class="case-link" href="/work/smartsuite-production/">Read the case study →</a></p>
       </details>
       <details id="work-08">
         <summary>
@@ -507,6 +516,7 @@
           <div class="field"><span class="k">Result</span><p>A Postgres database assembled from enrichment APIs — profiles deduplicated, firmographics attached, lookalike sets derived by query from closed accounts, and total-addressable-market analysis run off the same tables. Job-change detection enrolls a contact into the right sequence within days of them moving.</p></div>
         </div>
         <div class="inc-stack"><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">TypeScript / Deno</span><span class="chip">HubSpot API</span><span class="chip">Apollo</span></div>
+        <p class="inc-stack"><a class="case-link" href="/work/hubspot-enrichment/">Read the case study →</a></p>
       </details>
 
     </div>
@@ -622,19 +632,19 @@
     <div class="sec-head" style="margin-top:56px"><h2>Systems I work in</h2><span class="tag">daily</span></div>
     <div class="systems">
       <div class="sys"><i></i>Zoho One</div>
-      <div class="sys"><i></i>Zoho CRM</div>
-      <div class="sys"><i></i>SmartSuite</div>
-      <div class="sys"><i></i>HubSpot</div>
+      <div class="sys"><i></i><a href="/services/zoho-crm/">Zoho CRM</a></div>
+      <div class="sys"><i></i><a href="/services/smartsuite-automation/">SmartSuite</a></div>
+      <div class="sys"><i></i><a href="/services/hubspot-integrations/">HubSpot</a></div>
       <div class="sys"><i></i>Freshsales</div>
       <div class="sys"><i></i>Salesforce</div>
       <div class="sys"><i></i>Supabase</div>
       <div class="sys"><i></i>PostgreSQL</div>
       <div class="sys"><i></i>BigQuery</div>
-      <div class="sys"><i></i>Apps Script</div>
+      <div class="sys"><i></i><a href="/services/google-apps-script/">Apps Script</a></div>
       <div class="sys"><i></i>Python</div>
       <div class="sys"><i></i>Node.js</div>
-      <div class="sys"><i></i>REST &amp; webhooks</div>
-      <div class="sys"><i></i>Make / Zapier</div>
+      <div class="sys"><i></i><a href="/services/api-integrations/">REST &amp; webhooks</a></div>
+      <div class="sys"><i></i><span><a href="/services/make-automation/">Make</a> / <a href="/services/zapier-automation/">Zapier</a></span></div>
       <div class="sys"><i></i>Xero</div>
       <div class="sys"><i></i>Shopify</div>
     </div>
@@ -649,6 +659,7 @@
         <h3>Message me now</h3>
         <p>Tell me which tools you use, what you currently do manually and what you want to improve. I'll help you define the work and the next step.</p>
         <button type="button" class="btn primary" id="startchat">Open the chat →</button>
+        <a class="btn" href="mailto:hridoy@failloudly.com">Email Hridoy</a>
       </div>
 
       <div class="chan" id="book">

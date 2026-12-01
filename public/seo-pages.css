@@ -1,0 +1,36 @@
+:root {
+  --ground: #12171c;
+  --panel: #191f26;
+  --line: #263039;
+  --ink: #dde3e8;
+  --ink-dim: #8a97a3;
+  --alert: #e8913a;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "Archivo", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.6 var(--sans); }
+a { color: var(--alert); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--alert); outline-offset: 3px; }
+.wrap { width: min(100% - 48px, 860px); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); }
+nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+nav { padding-block: 14px; font: 12px/1.6 var(--mono); }
+nav a { color: var(--ink-dim); text-decoration: none; }
+nav a:hover, .mark span { color: var(--alert); }
+.mark { color: var(--ink); font-weight: 700; margin-inline-end: auto; }
+main { padding-block: clamp(40px, 8vw, 72px); }
+h1 { font-size: clamp(32px, 6vw, 56px); letter-spacing: -.025em; line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(20px, 3vw, 25px); line-height: 1.3; margin: 0; }
+p { max-width: 65ch; margin: 10px 0 0; }
+.lede { color: var(--ink-dim); font-size: 18px; margin-block-start: 20px; }
+section, .service-list { margin-block-start: 32px; }
+.panel { background: var(--panel); border: 1px solid var(--line); padding: 20px; }
+.service-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; list-style: none; padding: 0; }
+.service-list a { font-weight: 700; }
+.actions { margin-block-start: 14px; }
+.btn { border: 1px solid var(--line); padding: 10px 14px; color: var(--ink); text-decoration: none; font: 13px/1.6 var(--mono); }
+.btn:hover { border-color: var(--alert); }
+.btn.primary { background: var(--alert); border-color: var(--alert); color: #16110a; font-weight: 700; }
+footer { border-top: 1px solid var(--line); color: var(--ink-dim); padding-block: 22px; font: 12px/1.6 var(--mono); }
