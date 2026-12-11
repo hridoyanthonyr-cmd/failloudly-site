@@ -14,10 +14,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://failloudly.com/#website", "name": "Fail Loudly", "url": "https://failloudly.com/", "publisher": {"@id": "https://failloudly.com/#hridoy"}}, {"@type": "Person", "@id": "https://failloudly.com/#hridoy", "name": "Hridoy Anthony Rozario", "jobTitle": "Integration and automation engineer", "url": "https://failloudly.com/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/portfolio.css">
 <link rel="stylesheet" href="/workshop.css">
 <script src="/legacy-links.js" defer></script>
+<script src="/studio-frame.js" defer></script>
 <script src="/workshop.js" defer></script>
 </head>
 <body class="home">
@@ -25,21 +26,22 @@
 <header class="site-header"><nav class="wrap site-nav" aria-label="Main navigation">
   <a class="wordmark" href="/" aria-label="Fail Loudly home"><span class="brand-mark" aria-hidden="true"></span>Fail Loudly</a>
   <div class="nav-links"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></div>
-  <a class="btn primary nav-cta" href="/contact/#book">Book a call <span aria-hidden="true">↗</span></a>
+  <a class="btn primary nav-cta" href="/contact/#book">Book a free scope call</a>
 </nav></header>
 <main id="main">
   <section class="workshop" aria-labelledby="film-title">
     <div class="workshop-screen">
       <div class="workshop-stage">
         <div class="workshop-visual" aria-hidden="true">
-          <img src="/workflow/poster.webp" width="880" height="550" alt="" fetchpriority="high">
-          <canvas width="880" height="550"></canvas>
+          <img src="/workflow/poster.webp" width="1280" height="800" alt="" fetchpriority="high">
+          <canvas width="1280" height="800"></canvas>
+          <span class="scene-label">Studio workflow · Client intake to billing</span>
         </div>
         <div class="workshop-copy">
           <p class="workshop-credit">Hridoy Rozario <span>/</span> Automation engineer</p>
           <div class="workshop-beat" data-beat="0">
             <h1 id="film-title">Intake to<br><em>invoice.</em></h1>
-            <p>I build the software that connects your business tools. Follow a workflow I built for an interior design studio.</p>
+            <p>I connect business tools with code. Follow one studio’s client form as it becomes a contract and, after signature, a draft invoice.</p>
           </div>
           <div class="workshop-beat" data-beat="1" hidden>
             <h2>One form.<br><em>One record.</em></h2>
@@ -50,10 +52,14 @@
             <p>The same details fill a contract in Google Docs. The link goes back into the studio’s spreadsheet.</p>
           </div>
           <div class="workshop-beat" data-beat="3" hidden>
-            <h2>Signed.<br><em>Drafted.</em></h2>
-            <p>Once the client signs, the workflow creates a QuickBooks customer and prepares a draft invoice for review.</p>
+            <h2>The client<br><em>signs.</em></h2>
+            <p>The client signs the prepared contract. That signature tells the workflow it can start billing.</p>
           </div>
           <div class="workshop-beat" data-beat="4" hidden>
+            <h2>Invoice<br><em>drafted.</em></h2>
+            <p>The workflow creates the customer in QuickBooks and prepares a draft invoice for the studio to review.</p>
+          </div>
+          <div class="workshop-beat" data-beat="5" hidden>
             <h2>Behind<br><em>the build.</em></h2>
             <p>The studio runs this workflow from one Google Sheet. See how I connected its forms, documents and billing.</p>
           </div>
@@ -62,7 +68,12 @@
       </div>
       <div class="workshop-controls">
         <span class="scroll-instruction">Scroll to run the workflow</span>
-        <div class="workshop-track" aria-hidden="true"><span></span></div>
+        <div class="chapter-steps" aria-label="Workflow chapters" role="group" hidden>
+          <button type="button" data-frame="18">Intake</button>
+          <button type="button" data-frame="40">Contract</button>
+          <button type="button" data-frame="48">Client signs</button>
+          <button type="button" data-frame="71">Draft invoice</button>
+        </div>
         <a href="#selected-work">Skip to selected work</a>
       </div>
     </div>

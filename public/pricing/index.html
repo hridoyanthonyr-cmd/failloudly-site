@@ -4,38 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pricing | Fail Loudly</title>
-<meta name="description" content="Published USD pricing for integration builds, CRM implementation, automation repairs and support.">
+<meta name="description" content="Book a free 30-minute scope call and explore USD pricing for integration builds, CRM implementation, automation repairs and support.">
 <link rel="canonical" href="https://failloudly.com/pricing/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site-motion.css">
 <link rel="stylesheet" href="/portfolio.css">
 <script src="/site-motion.js" defer></script>
+<script src="/studio-frame.js" defer></script>
+<script src="/studio-object.js" defer></script>
 </head>
 <body class="pricing-page">
 <a href="#main" class="skip-link">Skip to content</a>
 <header class="site-header"><nav class="wrap site-nav" aria-label="Main navigation">
   <a class="wordmark" href="/" aria-label="Fail Loudly home"><span class="brand-mark" aria-hidden="true"></span>Fail Loudly</a>
   <div class="nav-links"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/pricing/" aria-current="page">Pricing</a><a href="/contact/">Contact</a></div>
-  <a class="btn primary nav-cta" href="/contact/#book">Book a call <span aria-hidden="true">↗</span></a>
+  <a class="btn primary nav-cta" href="/contact/#book">Book a free scope call</a>
 </nav></header>
 <main id="main" class="wrap">
-<div class="page-intro"><h1>Pricing</h1><p class="lede">Project work, scoped sessions, and ongoing support.</p></div>
+<div class="page-intro">
+    <div class="intro-copy"><h1><em>Pricing</em></h1><p class="lede">Start with a free 30-minute scope call. Explore prices for builds, repairs and support below.</p><p><a class="intro-link" href="#pricing">View prices</a></p></div>
+    <div class="studio-object" data-instrument="gauge" aria-hidden="true">
+      <img src="/studio/gauge.webp" width="900" height="600" alt="">
+      <canvas width="720" height="480"></canvas>
+    </div>
+  </div>
 <section id="pricing">
-    <p class="intro">Start with a project enquiry if you need something built or connected. Choose a paid scoped session if you want advice, troubleshooting or an architecture plan. Project scope and price are agreed in writing before work starts. Prices below are in USD.</p>
+    <p class="intro">Prices are in USD. We agree the project scope and price in writing before work starts.</p>
 
     <div class="prices">
       <div class="price">
-        <div class="top"><h3>Scoped call</h3><div class="amt">$45–100<small>30–60 min</small></div></div>
-        <p>You describe the problem, I tell you what's actually wrong and what it takes to fix it. Screen shared, no slides.</p>
-        <ul>
-          <li><b>$45 · 30 min</b> — one specific question: why is this sync failing, is this schema right, can this be automated at all</li>
-          <li><b>$80 · 60 min</b> — a system walkthrough: your CRM or stack reviewed live, with a written list of what I'd change</li>
-          <li><b>$100 · 60 min</b> — architecture session: we design the build together and you leave with the plan, whether or not I build it</li>
-        </ul>
-        <div class="band">Fee credited against the project if you book within 14 days.</div>
-        <div class="cta"><a class="btn" href="/contact/">Arrange a paid scoped session →</a></div>
+        <div class="top"><h3>Scope call</h3><div class="amt">Free<small>30 minutes</small></div></div>
+        <p>Bring one workflow, the tools involved and the result you need. We’ll talk through where the handoff breaks and what the project would cover.</p>
+        <div class="cta"><a class="btn primary" href="/contact/#book">Book a free scope call</a></div>
       </div>
 
       <div class="price">
@@ -47,7 +49,7 @@
           <li><b>$1,400</b> — multi-object pipeline, historical backfill, retry and alerting</li>
         </ul>
         <div class="band">Zoho · SmartSuite · HubSpot · Freshsales · Xero · Shopify · Supabase · Sheets</div>
-        <div class="cta"><a class="btn" href="/contact/#book">Book a call about this →</a></div>
+        <div class="cta"><a class="btn" href="/contact/#book">Discuss this on a free scope call</a></div>
       </div>
 
       <div class="price">
@@ -59,7 +61,7 @@
           <li><b>$3,200</b> — migration from spreadsheets or a legacy CRM, including data cleaning and a parallel-run week</li>
         </ul>
         <div class="band">Includes a written admin handover so you aren't dependent on me afterwards.</div>
-        <div class="cta"><a class="btn" href="/contact/#book">Book a call about this →</a></div>
+        <div class="cta"><a class="btn" href="/contact/#book">Discuss this on a free scope call</a></div>
       </div>
 
       <div class="price">
@@ -71,7 +73,7 @@
           <li><b>$1,100</b> — audit plus rebuild of the failing parts, with monitoring and alerting on each job</li>
         </ul>
         <div class="band">Duplicate records, silent syncs, expired API credits, rules overwriting each other.</div>
-        <div class="cta"><a class="btn" href="/contact/#book">Book a call about this →</a></div>
+        <div class="cta"><a class="btn" href="/contact/#book">Discuss this on a free scope call</a></div>
       </div>
 
       <div class="price">
@@ -83,7 +85,7 @@
           <li><b>$2,400</b> — full reporting pipeline: sources, transforms, snapshots, and dashboards that reconcile to the source</li>
         </ul>
         <div class="band">Supabase · Postgres · BigQuery · Apps Script · Python</div>
-        <div class="cta"><a class="btn" href="/contact/#book">Book a call about this →</a></div>
+        <div class="cta"><a class="btn" href="/contact/#book">Discuss this on a free scope call</a></div>
       </div>
 
       <div class="price">
@@ -95,7 +97,7 @@
           <li>Monthly health check on every job and integration you run</li>
         </ul>
         <div class="band">446 tickets closed on a standing queue for one consultancy over six years.</div>
-        <div class="cta"><a class="btn" href="/contact/#book">Book a call about this →</a></div>
+        <div class="cta"><a class="btn" href="/contact/#book">Discuss this on a free scope call</a></div>
       </div>
     </div>
 

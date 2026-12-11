@@ -1,5 +1,5 @@
 .cinematic {
-  --cinematic-header: 60px;
+  --cinematic-header: 77px;
   --cinematic-progress: 0;
   height: 390svh;
   background: #0b1539;
@@ -79,7 +79,8 @@
 @media (prefers-reduced-motion: reduce) {
   .cinematic { display: none; }
 }
-.demo-page .cinematic { background: #20231c; }
-.demo-page .cinematic-frame { top: 0; height: 100svh; background: radial-gradient(ellipse at 68% 47%, #595443, #21231c 72%); }
-.demo-page .cinematic-copy h2, .demo-page .cinematic-chapters b { color: #ffd08c; }
-.demo-page .cinematic-progress { background: #eab86e; }
+.demo-page .cinematic { background: #182022; }
+.demo-page .cinematic-frame { background: radial-gradient(ellipse at 68% 47%, #536568, #182022 72%); }
+.demo-page .cinematic-copy h2, .demo-page .cinematic-chapters b { color: #ff9a84; }
+.demo-page .cinematic-progress { background: #ff775b; }
+@media (max-width: 700px) { .demo-page .cinematic-frame { top: 0; height: 100svh; } }

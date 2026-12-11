@@ -69,15 +69,8 @@
   background: #182022;
   border-top: 1px solid #53605f;
 }
-.workshop-track { flex: 1; height: 3px; background: #535e5f; }
-.workshop-track span {
-  display: block;
-  background: var(--signal);
-  height: 100%;
-  transform: scaleX(var(--progress));
-  transform-origin: left center;
-}
-.workshop:not([data-active]) :is(.scroll-instruction, .workshop-track) { display: none; }
+
+.workshop:not([data-active]) .scroll-instruction { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .workshop[data-active] { height: 335svh; }
   .workshop[data-active] .workshop-screen { position: sticky; top: 0; height: 100svh; }
@@ -102,7 +95,6 @@
   .workshop-visual { flex: 1; min-height: 30svh; }
   .workshop-visual img, .workshop-visual canvas { object-fit: contain; background: #c4c2b9; }
   .workshop-controls { min-height: 54px; flex-wrap: wrap; justify-content: space-between; gap: 7px; padding: 10px 20px; font-size: .8rem; }
-  .workshop-track { order: -1; flex-basis: 100%; }
 }
 @media (max-height: 560px) {
   .workshop-stage { min-height: 400px; }
@@ -134,5 +126,34 @@
   .workshop[data-active] .workshop-beat h1, .workshop[data-active] .workshop-beat h2 { font-size: clamp(2.55rem, 6.8svh, 4.4rem); }
   .workshop[data-active] .workshop-beat em { margin-left: 0; }
   .workshop[data-active] .workshop-visual { grid-area: 2 / 1; min-height: 0; }
-  .workshop[data-active] .workshop-visual img, .workshop[data-active] .workshop-visual canvas { object-fit: cover; }
+  .workshop[data-active] .workshop-visual img { object-fit: contain; }
+}
+.chapter-steps { display: flex; flex: 1; align-items: center; justify-content: center; gap: clamp(5px, 1.2vw, 18px); }
+.chapter-steps button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid #687371;
+  color: #d7dddc;
+  cursor: pointer;
+  font: 600 .875rem/1.3 var(--sans);
+  padding: 8px 3px;
+  white-space: nowrap;
+}
+.chapter-steps button[aria-current="step"] { border-color: var(--signal); color: var(--signal); }
+.chapter-steps button:hover { color: white; }
+.workshop .workshop-visual canvas { object-fit: fill; }
+.workshop .workshop-visual img { object-fit: contain; background: #20282a; }
+@media (max-width: 720px) {
+  .chapter-steps { order: -1; flex: 1 0 100%; justify-content: space-between; }
+  .chapter-steps button { font-size: .79rem; padding: 6px 0; }
+}
+.scene-label {
+  position: absolute;
+  left: clamp(12px, 2vw, 36px);
+  bottom: clamp(12px, 2vw, 28px);
+  padding: 6px 10px;
+  background: #182022ed;
+  color: #fff;
+  border-left: 3px solid var(--signal);
+  font: 600 clamp(.75rem, 1.05vw, .92rem)/1.45 var(--sans);
 }

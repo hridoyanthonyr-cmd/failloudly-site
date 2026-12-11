@@ -14,29 +14,35 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://failloudly.com/#hridoy", "name": "Hridoy Anthony Rozario", "jobTitle": "Integration and automation engineer", "url": "https://failloudly.com/"}, {"@type": "CollectionPage", "name": "Automation & Integration Services", "url": "https://failloudly.com/services/", "isPartOf": {"@id": "https://failloudly.com/#website"}}, {"@type": "WebSite", "@id": "https://failloudly.com/#website", "name": "Fail Loudly", "url": "https://failloudly.com/", "publisher": {"@id": "https://failloudly.com/#hridoy"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://failloudly.com/"}, {"@type": "ListItem", "position": 2, "name": "Automation & Integration Services", "item": "https://failloudly.com/services/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site-motion.css">
 <link rel="stylesheet" href="/portfolio.css">
 <script src="/site-motion.js" defer></script>
+<script src="/studio-frame.js" defer></script>
+<script src="/studio-object.js" defer></script>
 </head>
 <body class="services-hub">
 <a href="#main" class="skip-link">Skip to content</a>
 <header class="site-header"><nav class="wrap site-nav" aria-label="Main navigation">
   <a class="wordmark" href="/" aria-label="Fail Loudly home"><span class="brand-mark" aria-hidden="true"></span>Fail Loudly</a>
   <div class="nav-links"><a href="/services/" aria-current="page">Services</a><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></div>
-  <a class="btn primary nav-cta" href="/contact/#book">Book a call <span aria-hidden="true">↗</span></a>
+  <a class="btn primary nav-cta" href="/contact/#book">Book a free scope call</a>
 </nav></header>
 <main id="main" class="wrap">
   <div class="page-intro">
-    <h1>Automation &amp; Integration Services</h1>
-  <p class="lede">CRM builds, API integrations, workflow migrations, and repairs.</p>
+    <div class="intro-copy"><h1>Automation &amp; <em>Integration Services</em></h1>
+  <p class="lede">CRM builds, API integrations, workflow migrations, and repairs.</p><p><a class="intro-link" href="#service-list">Browse services</a></p></div>
+    <div class="studio-object" data-instrument="connector" aria-hidden="true">
+      <img src="/studio/connector.webp" width="900" height="600" alt="">
+      <canvas width="720" height="480"></canvas>
+    </div>
   </div>
   <div class="service-filter" hidden>
     <label for="service-search">Find a service</label>
     <input id="service-search" type="search" placeholder="Try HubSpot, migration or billing">
     <span role="status"></span>
   </div>
-  <ul class="service-list">
+  <ul class="service-list" id="service-list">
     <li class="panel"><a href="/services/zapier-automation/">Zapier Automation Services</a><p>Build or repair Zapier workflows for lead routing, CRM updates and billing handoffs.</p></li>
     <li class="panel"><a href="/services/make-automation/">Make.com Automation Services</a><p>Build and troubleshoot Make.com scenarios for multi-step workflows, data routing and scheduled syncs.</p></li>
     <li class="panel"><a href="/services/zoho-crm/">Zoho CRM Implementation &amp; Automation</a><p>Design Zoho CRM pipelines, custom modules and workflows, and connect CRM records to Zoho Books, Forms or Sign.</p></li>
@@ -55,7 +61,7 @@
     <h2>Discuss your project</h2>
     <div class="actions">
       <a class="btn primary" href="mailto:hridoy@failloudly.com?subject=Automation%20or%20integration%20project">Email Hridoy</a>
-      <a class="btn" href="/contact/#book">Book an initial call</a>
+      <a class="btn" href="/contact/#book">Book a free scope call</a>
       <a href="/pricing/">See published pricing</a>
     </div>
   </section>

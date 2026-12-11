@@ -7,7 +7,7 @@
   --alert: #a7311d;
   --accent: #ff694f;
   --sans: "DM Sans", system-ui, sans-serif;
-  --display: "Instrument Serif", Georgia, serif;
+  --display: var(--sans);
   --mono: ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
@@ -96,4 +96,50 @@ main .panel { margin-block: 22px; }
   .nav-cta { min-height: 39px; }
   .work-grid, .prices, .service-list, .rates { grid-template-columns: 1fr; }
   .page-intro { padding-block: 32px 20px; }
+}
+
+/* The same studio type, color and materials carry through the portfolio. */
+:root { --studio: #182022; --signal: #ff775b; }
+h1, h2, h3, .project-card h2, .project-card h3, .price h3 { font-weight: 600; letter-spacing: -.045em; }
+.btn.primary:hover { background: #303e41; }
+.page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  padding: 0;
+  background: var(--studio);
+  color: #f7f7f1;
+  border: 0;
+  margin-block: 20px 34px;
+}
+.intro-copy {
+  align-self: center;
+  padding: clamp(24px, 3.5vw, 58px);
+  min-width: 0;
+}
+.intro-copy h1 { font-size: clamp(2.4rem, 4.65vw, 5rem); line-height: .99; letter-spacing: -.064em; overflow-wrap: break-word; }
+.intro-copy em { color: var(--signal); font-style: normal; }
+.intro-copy .lede { color: #e0e6e3; font-size: clamp(1rem, 1.45vw, 1.2rem); max-width: 51ch; }
+.intro-copy .page-context { color: #f0ab99; font-size: .75rem; }
+.intro-copy .intro-link { font-weight: 650; color: white; text-decoration-color: var(--signal); }
+.intro-copy > p:last-child:has(.intro-link) { margin: 18px 0 0; }
+.studio-object { position: relative; width: 100%; min-width: 0; overflow: hidden; align-self: stretch; background: #a8adac; min-height: 0; aspect-ratio: 3 / 2; }
+.studio-object img, .studio-object canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.studio-object canvas { visibility: hidden; object-fit: fill; }
+.studio-object[data-drawn] canvas { visibility: visible; }
+.section-title h2, .work-log-title { font-weight: 600; letter-spacing: -.063em; }
+.price h3 { font-weight: 650; }
+.price:first-child { border-top: 3px solid var(--alert); }
+.price .amt { font-size: clamp(1.7rem, 2.4vw, 2.2rem); }
+.price .amt small { letter-spacing: 0; }
+.contact-page .project-card a.btn, .price a.btn.primary { color: #fff; }
+@media (min-width: 701px) {
+  .site-header { position: sticky; top: 0; z-index: 4; }
+  [id] { scroll-margin-block-start: 90px; }
+}
+@media (max-width: 700px) {
+  .page-intro { grid-template-columns: 1fr; margin-top: 12px; }
+  .intro-copy { padding: 22px; }
+  .studio-object { aspect-ratio: auto; height: clamp(130px, 43vw, 220px); }
+  .studio-object img { object-fit: contain; background: #a8adac; }
+  .site-nav .nav-cta { padding-inline: 10px; font-size: .82rem; }
 }

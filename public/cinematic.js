@@ -8,10 +8,10 @@
   const captions = [...film.querySelectorAll('.cinematic-chapters li')];
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const stations = [
-    { z: 0, label: 'WEBHOOK', task: '202 ACCEPTED', color: '#e9b875', symbol: 'route' },
-    { z: 8, label: 'CRM API', task: '429 RATE LIMIT', color: '#f29a70', symbol: 'warning' },
-    { z: 16, label: 'RETRY QUEUE', task: 'REPLAY DISPATCHED', color: '#d0bfa2', symbol: 'queue' },
-    { z: 24, label: 'CRM SYNC', task: '200 OK', color: '#bde3a5', symbol: 'check' }
+    { z: 0, label: 'WEBHOOK', task: '202 ACCEPTED', color: '#ff775b', symbol: 'route' },
+    { z: 8, label: 'CRM API', task: '429 RATE LIMIT', color: '#fca68e', symbol: 'warning' },
+    { z: 16, label: 'RETRY QUEUE', task: 'REPLAY DISPATCHED', color: '#c3d1d1', symbol: 'queue' },
+    { z: 24, label: 'CRM SYNC', task: '200 OK', color: '#b0e1cf', symbol: 'check' }
   ];
 
   let width = 0;
@@ -95,7 +95,7 @@
     const h = size * 2.12;
     const x = p.x - w / 2;
     const y = p.y - h / 2;
-    const tint = index === active ? station.color : '#747762';
+    const tint = index === active ? station.color : '#65787c';
     const offsetX = rear.x - p.x + size * .29;
     const offsetY = rear.y - p.y - size * .08;
     context.save();
@@ -110,22 +110,22 @@
     context.closePath();
     context.fillStyle = '#4a493f';
     context.fill();
-    context.strokeStyle = '#8c826d';
+    context.strokeStyle = '#89999c';
     context.stroke();
 
     const fill = context.createLinearGradient(x, y, x + w, y + h);
-    fill.addColorStop(0, '#575548');
-    fill.addColorStop(1, '#272920');
+    fill.addColorStop(0, '#516366');
+    fill.addColorStop(1, '#253234');
     rounded(x, y, w, h, size * .075, fill, tint);
-    rounded(x + size * .12, y + size * .12, w - size * .24, h * .53, size * .05, '#25271f', '#7b7765');
+    rounded(x + size * .12, y + size * .12, w - size * .24, h * .53, size * .05, '#1f292b', '#64787b');
     drawSymbol(station.symbol, p.x, y + h * .31, size * .86, station.color);
     for (let rack = 0; rack < 2; rack++) {
       const row = y + h * .62 + rack * size * .18;
-      rounded(x + size * .12, row, w - size * .24, size * .12, 2, '#1c1e19', '#777260');
+      rounded(x + size * .12, row, w - size * .24, size * .12, 2, '#1c1e19', '#687b7e');
       rounded(x + size * .2, row + size * .04, size * .17, size * .045, 2, station.color);
       for (let pin = 0; pin < 5; pin++) {
         const pinX = x + w - size * (.24 + pin * .13);
-        rounded(pinX, row + size * .04, size * .045, size * .045, 1, '#a19a82');
+        rounded(pinX, row + size * .04, size * .045, size * .045, 1, '#a1acae');
       }
     }
     if (size >= 32) {
@@ -133,7 +133,7 @@
       context.fillStyle = station.color;
       context.font = `700 ${Math.max(9, size * .115)}px monospace`;
       context.fillText(station.label, p.x, y + h * .858);
-      context.fillStyle = '#ede7d7';
+      context.fillStyle = '#f3f4ee';
       context.font = `${Math.max(8, size * .08)}px monospace`;
       context.fillText(station.task, p.x, y + h * .94);
     }
@@ -149,10 +149,10 @@
 
     const close = Math.max(-12, camera + .62);
     for (let x = -12; x <= 12; x++) {
-      line(project(x, -.75, close), project(x, -.75, 58), '#85806e80');
+      line(project(x, -.75, close), project(x, -.75, 58), '#8c9fa180');
     }
     for (let z = Math.ceil(close); z <= 58; z++) {
-      line(project(-12, -.75, z), project(12, -.75, z), '#77796780');
+      line(project(-12, -.75, z), project(12, -.75, z), '#78898a80');
     }
     function routeX(z) {
       return Math.sin(max((z - 6) / 15) * Math.PI) * 1.55;
@@ -160,7 +160,7 @@
 
     for (let z = close; z < 40; z += .35) {
       const next = z + .35;
-      const color = z >= 8 && z < 18 ? '#d0bfa2c0' : '#eab86ec0';
+      const color = z >= 8 && z < 18 ? '#c3d1d1c0' : '#ff775bc0';
       line(project(routeX(z), -.46, z), project(routeX(next), -.46, next), color, 3);
     }
 
@@ -178,14 +178,14 @@
       context.fillStyle = glow;
       context.fillRect(packet.x - packet.scale, packet.y - packet.scale, 2 * packet.scale, 2 * packet.scale);
       rounded(packet.x - 11, packet.y - 7, 22, 14, 4, tone, '#eefbff');
-      rounded(packet.x - 4, packet.y - 2, 8, 4, 1, '#292b22');
+      rounded(packet.x - 4, packet.y - 2, 8, 4, 1, '#29383a');
     }
 
     const veil = width <= 680 ? context.createLinearGradient(0, 0, 0, height) :
       context.createLinearGradient(0, 0, width, 0);
-    veil.addColorStop(0, '#21231cf0');
-    veil.addColorStop(.34, '#21231caa');
-    veil.addColorStop(.61, '#21231c00');
+    veil.addColorStop(0, '#182022f0');
+    veil.addColorStop(.34, '#182022aa');
+    veil.addColorStop(.61, '#18202200');
     context.fillStyle = veil;
     context.fillRect(0, 0, width, height);
     if (active !== current) {

@@ -8,20 +8,28 @@
 <link rel="canonical" href="https://failloudly.com/demo/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/portfolio.css">
 <link rel="stylesheet" href="/cinematic.css">
 <script src="/cinematic.js" defer></script>
+<script src="/studio-frame.js" defer></script>
+<script src="/studio-object.js" defer></script>
 </head>
 <body class="demo-page">
 <a href="#main" class="skip-link">Skip to content</a>
 <header class="site-header"><nav class="wrap site-nav" aria-label="Main navigation">
   <a class="wordmark" href="/" aria-label="Fail Loudly home"><span class="brand-mark" aria-hidden="true"></span>Fail Loudly</a>
   <div class="nav-links"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></div>
-  <a class="btn primary nav-cta" href="/contact/#book">Book a call <span aria-hidden="true">↗</span></a>
+  <a class="btn primary nav-cta" href="/contact/#book">Book a free scope call</a>
 </nav></header>
 <main id="main">
-<div class="wrap page-intro"><h1>Inside an integration</h1><p class="lede">Follow a lead through a rate limit and see how a retry queue recovers the workflow without creating a duplicate.</p></div>
+<div class="wrap page-intro">
+    <div class="intro-copy"><h1>Inside an <em>integration</em></h1><p class="lede">Follow a lead through a rate limit and see how a retry queue recovers the workflow without creating a duplicate.</p></div>
+    <div class="studio-object" data-instrument="connector" aria-hidden="true">
+      <img src="/studio/connector.webp" width="900" height="600" alt="">
+      <canvas width="720" height="480"></canvas>
+    </div>
+  </div>
 <div class="cinematic" hidden aria-labelledby="cinematic-title">
   <div class="cinematic-frame">
     <canvas aria-hidden="true"></canvas>

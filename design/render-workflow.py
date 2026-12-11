@@ -11,84 +11,23 @@ bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
 scene = bpy.context.scene
 scene.render.engine = 'CYCLES'
-scene.cycles.samples = 12
+scene.cycles.samples = 18
+scene.cycles.max_bounces = 4
+scene.cycles.diffuse_bounces = 2
 scene.cycles.use_denoising = False
 scene.world.color = (.55, .55, .55)
-scene.render.resolution_x = 960
-scene.render.resolution_y = 600
+scene.render.resolution_x = 1440
+scene.render.resolution_y = 900
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = 'PNG'
 scene.frame_start, scene.frame_end = 1, 84
 scene.view_settings.view_transform = 'AgX'
 
-def mat(name, rgb, metal=0, rough=.35):
-    m = bpy.data.materials.new(name)
-    m.diffuse_color = (*rgb, 1)
-    m.use_nodes = True
-    b = m.node_tree.nodes.get('Principled BSDF')
-    b.inputs['Base Color'].default_value = (*rgb, 1)
-    b.inputs['Metallic'].default_value = metal
-    b.inputs['Roughness'].default_value = rough
-    return m
-
-red = mat('Vermilion enamel', (.78,.035,.012), .26, .28)
-dark = mat('Graphite powder coat', (.036,.044,.048), .48, .29)
-rubber = mat('Rubber', (.018,.021,.022), 0, .66)
-steel = mat('Satin aluminum', (.62,.65,.66), .86, .26)
-paper = mat('Ivory paper', (.97,.95,.85), 0, .77)
-ink = mat('Carbon ink', (.026,.032,.035), 0, .54)
-pale = mat('Porcelain housing', (.78,.79,.74), .22, .36)
-floor_mat = mat('Studio floor', (.70,.69,.65), 0, .84)
-gold = mat('Signal lamp', (1,.45,.04), .2)
-green = mat('Confirmation lamp', (.3,.85,.46), .24)
-
-def finish(obj, material, name, bevel=0):
-    obj.name = name
-    obj.data.materials.append(material)
-    if bevel:
-        edge = obj.modifiers.new('Machined edges','BEVEL')
-        edge.width, edge.segments = bevel, 3
-        obj.modifiers.new('Flat faces','WEIGHTED_NORMAL')
-    return obj
-
-def block(name, pos, size, material, bevel=.04):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=pos)
-    obj=bpy.context.object
-    obj.dimensions=size
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    return finish(obj,material,name,bevel)
-
-def cylinder(name,pos,radius,length,material,axis='z'):
-    rotation={'z':(0,0,0),'x':(0,math.pi/2,0),'y':(math.pi/2,0,0)}[axis]
-    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=radius,depth=length, location=pos, rotation=rotation)
-    return finish(bpy.context.object,material,name,min(.025,radius*.14))
-
-def group(name):
-    obj=bpy.data.objects.new(name,None)
-    scene.collection.objects.link(obj)
-    return obj
-
-def lettering(words,pos,size,material,rotation=(0,0,0)):
-    bpy.ops.object.text_add(location=pos, rotation=rotation)
-    obj=bpy.context.object
-    obj.data.body=words
-    obj.data.size=size
-    obj.data.extrude=.001
-    return finish(obj,material,words)
-
-def set_position(obj, keys):
-    for frame,position in keys:
-        obj.location = position
-        obj.keyframe_insert(data_path='location',frame=frame)
-
-def area(name, pos, power, size, target):
-    bpy.ops.object.light_add(type='AREA',location=pos)
-    obj=bpy.context.object
-    obj.name=name
-    obj.data.energy=power
-    obj.data.shape='DISK'
-    obj.data.size=size
-    obj.rotation_euler=(Vector(target)-obj.location).to_track_quat('-Z','Y').to_euler()
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from studio_geometry import (
+    area, block, cylinder, group, lettering, set_position,
+    red, dark, rubber, steel, paper, ink, pale, floor_mat, green
+)
 
 block('Cyclorama',(0,0,-.17),(200,200,.25),floor_mat,0)
 # Conveyor chassis, exposed steel rollers, rubber feet and side-panel fasteners.
@@ -109,7 +48,7 @@ for y in [-1.19,1.19]:
     block('Gantry foot',(-.35,y,.96),(.66,.38,.16),dark)
     block('Gantry upright',(-.35,y,1.77),(.35,.25,1.65),red,.085)
 block('Gantry crossbeam',(-.35,0,2.62),(.56,2.73,.41),red,.11)
-lettering('CONTRACT',(-.58,-1.382,2.56),.115,paper,(math.pi/2,0,0))
+lettering('DOCS',(-.58,-1.382,2.56),.132,paper,(math.pi/2,0,0))
 for y in [-.20,.20]:
     cylinder('Guide post',(-.34,y,2.12),.065,1.12,steel)
 head=group('Moving head')
@@ -133,9 +72,10 @@ block('Drop tray',(4.16,0,1.12),(1.48,1.77,.10),dark,.07)
 def record(name, title, sub, accent):
     sheet=group(name)
     objects=[block('Paper stock',(0,0,0),(1.39,1.64,.055),paper,.036),
-             block('Color tab',(-.47,.53,.031),(.21,.17,.011),accent,.018),
-             lettering(title,(-.57,.14,.03),.184,ink),
-             lettering(sub,(-.57,-.09,.03),.094,ink)]
+             block('Record stripe',(-.643,0,.032),(.068,1.51,.012),accent,.008),
+             block('Color tab',(-.38,.54,.035),(.34,.155,.014),accent,.018),
+             lettering(title,(-.55,.13,.039),.24,ink),
+             lettering(sub,(-.55,-.09,.039),.103,ink)]
     for i,w in enumerate([.91,.73,.81]):
         objects.append(block('Form line',(-.55+w/2,-.26-i*.16,.033),(w,.029,.008),steel,.003))
     for obj in objects: obj.parent=sheet
@@ -143,6 +83,34 @@ def record(name, title, sub, accent):
 
 intake=record('Client intake record','INTAKE','CLIENT RECORD',red)
 set_position(intake,[(1,(-3.30,0,1.00)),(9,(-3.30,0,1.00)),(29,(-.35,0,1.00)),(41,(-.35,0,1.00)),(58,(2.75,0,1.09)),(60,(2.75,0,1.09))])
+# The press releases a contract. A signature appears when the client signs.
+contract=record('Prepared contract','CONTRACT','GOOGLE DOCS', red)
+contract.parent=intake
+def visible_from(obj,frame):
+    obj.scale=(.001,.001,.001)
+    obj.keyframe_insert(data_path='scale',frame=frame-1)
+    obj.scale=(1,1,1)
+    obj.keyframe_insert(data_path='scale',frame=frame)
+contract.location.z=.077
+visible_from(contract,39)
+signature=group('Client signature')
+signature.parent=contract
+signature.location=(-.26,-.48,.055)
+curve=bpy.data.curves.new('Signature stroke','CURVE')
+curve.dimensions='3D'
+curve.bevel_depth=.016
+curve.bevel_resolution=3
+points=[(-.18,-.03),(-.08,.12),(.02,.17),(-.09,-.07),(.06,.027),(.11,-.04),(.22,.038),(.25,-.016),(.43,.025)]
+stroke=curve.splines.new('BEZIER')
+stroke.bezier_points.add(len(points)-1)
+for node, xy in zip(stroke.bezier_points, points):
+    node.co=(*xy,0)
+    node.handle_left_type=node.handle_right_type='AUTO'
+signed=bpy.data.objects.new('Signed',curve)
+scene.collection.objects.link(signed)
+signed.data.materials.append(ink)
+signed.parent=signature
+visible_from(signature,48)
 invoice=record('Draft invoice','INVOICE','DRAFT  /  QUICKBOOKS',green)
 set_position(invoice,[(1,(2.70,0,.39)),(57,(2.70,0,.39)),(59,(2.70,0,1.19)),(74,(4.10,0,1.22)),(84,(4.10,0,1.22))])
 # Hide the intake as it passes fully inside the output housing.
@@ -157,7 +125,7 @@ area('Front fill',(-3,6,5),700,6,(-1,0,1))
 bpy.ops.object.camera_add()
 cam=bpy.context.object
 scene.camera=cam
-cam.data.lens=48
+cam.data.lens=45
 targets=[
     (1,(-7.3,-10.0,7.3),(-.50,0,1.15)),
     (10,(-7.3,-10.0,7.3),(-.50,0,1.15)),
