@@ -39,7 +39,7 @@
     </div>
   </div>
   <section><h2>Find where the workflow stopped</h2><p>Start with one affected record, its run timestamps and the expected outcome. I trace the record from its trigger through any filters, transformations and downstream writes, checking for expired connections, dropped events and changed field mappings.</p></section>
-  <section><h2>Recover missed records safely</h2><p>Before replaying a failed run, check which actions already completed. That matters when a run sent an email, issued an invoice or updated a contact before failing. Use source IDs to identify missed records and verify a controlled replay against the destination.</p></section>
+  <section><h2>Recover missed records safely</h2><p>Before replaying a failed run, check which actions already completed. That matters when a run sent an email, issued an invoice or updated a contact before failing. Use source IDs to identify missed records and verify a controlled replay against the destination. <a href="/demo/">Follow a failed CRM update through a retry</a> to see why the event ID matters.</p></section>
   <section><h2>Verify the repair with realistic inputs</h2><p>Test the original failure case alongside a normal run and a repeated event. Handoff includes the cause, what changed, how historical records were handled and where to look for the next failure. Bring the workflow platform, impact and a redacted run example to scope the repair.</p></section>
   <section class="panel">
     <h2>Discuss your project</h2>

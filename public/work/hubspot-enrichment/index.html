@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HubSpot API and Supabase Contact Database | Fail Loudly</title>
-<meta name="description" content="How an outbound team used enrichment APIs and PostgreSQL to build a contact database and track job changes.">
+<title>HubSpot and PostgreSQL Contact Enrichment | Fail Loudly</title>
+<meta name="description" content="How an outbound team used the HubSpot API, Apollo and PostgreSQL on Supabase to deduplicate contacts, find similar accounts and act on job changes.">
 <link rel="canonical" href="https://failloudly.com/work/hubspot-enrichment/">
-<meta property="og:title" content="HubSpot API and Supabase Contact Database | Fail Loudly">
-<meta property="og:description" content="How an outbound team used enrichment APIs and PostgreSQL to build a contact database and track job changes.">
+<meta property="og:title" content="HubSpot and PostgreSQL Contact Enrichment | Fail Loudly">
+<meta property="og:description" content="How an outbound team used the HubSpot API, Apollo and PostgreSQL on Supabase to deduplicate contacts, find similar accounts and act on job changes.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://failloudly.com/work/hubspot-enrichment/">
 <meta property="og:site_name" content="Fail Loudly">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://failloudly.com/#hridoy", "name": "Hridoy Anthony Rozario", "jobTitle": "Integration and automation engineer", "url": "https://failloudly.com/"}, {"@type": "Article", "headline": "HubSpot API and Supabase Contact Database", "description": "How an outbound team used enrichment APIs and PostgreSQL to build a contact database and track job changes.", "mainEntityOfPage": "https://failloudly.com/work/hubspot-enrichment/", "author": {"@id": "https://failloudly.com/#hridoy"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://failloudly.com/"}, {"@type": "ListItem", "position": 2, "name": "HubSpot API and Supabase Contact Database", "item": "https://failloudly.com/work/hubspot-enrichment/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://failloudly.com/#hridoy", "name": "Hridoy Anthony Rozario", "jobTitle": "Integration and automation engineer", "url": "https://failloudly.com/"}, {"@type": "Article", "headline": "HubSpot and PostgreSQL Contact Enrichment", "description": "How an outbound team used the HubSpot API, Apollo and PostgreSQL on Supabase to deduplicate contacts, find similar accounts and act on job changes.", "mainEntityOfPage": "https://failloudly.com/work/hubspot-enrichment/", "author": {"@id": "https://failloudly.com/#hridoy"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://failloudly.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://failloudly.com/work/"}, {"@type": "ListItem", "position": 3, "name": "HubSpot and PostgreSQL Contact Enrichment", "item": "https://failloudly.com/work/hubspot-enrichment/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,17 +30,17 @@
 </nav></header>
 <main id="main" class="wrap">
   <div class="page-intro">
-    <div class="intro-copy"><p class="page-context">Case study</p>
-  <h1>HubSpot API and Supabase Contact <em>Database</em></h1>
-  <p class="lede">How an outbound team used enrichment APIs and PostgreSQL to build a contact database and track job changes.</p></div>
+    <div class="intro-copy"><p class="page-context"><a href="/work/">Case studies</a> / Contact enrichment</p>
+  <h1>HubSpot and PostgreSQL Contact <em>Enrichment</em></h1>
+  <p class="lede">How an outbound team used the HubSpot API, Apollo and PostgreSQL on Supabase to deduplicate contacts, find similar accounts and act on job changes.</p></div>
     <div class="studio-object" data-instrument="archive" aria-hidden="true">
       <img src="/studio/archive.webp" width="900" height="600" alt="">
       <canvas width="720" height="480"></canvas>
     </div>
   </div>
-  <section><h2>Brief</h2><p>An outbound team working from purchased lists with no way to tell which accounts resembled the ones that actually closed.</p></section>
-  <section><h2>Approach</h2><p>Bought data goes stale and can't be reasoned about. The useful version is built from enrichment APIs and kept current, with identity resolved so the same person doesn't appear three times.</p></section>
-  <section><h2>What shipped</h2><p>A Postgres database assembled from enrichment APIs — profiles deduplicated, firmographics attached, lookalike sets derived by query from closed accounts, and total-addressable-market analysis run off the same tables. Job-change detection enrolls a contact into the right sequence within days of them moving.</p></section>
+  <section><h2>Which prospects resemble the accounts that closed?</h2><p>The sales team could buy more contacts, but its lists could not answer that question. To build a useful prospect list, the team needed to compare company attributes with its own closed accounts and recognize the same person across sources.</p></section>
+  <section><h2>How the contact database works</h2><p>The build uses the HubSpot API and Apollo alongside PostgreSQL on Supabase. Enrichment records describing the same person resolve to one profile. Company attributes are attached to that profile so the team can query people and accounts together.</p></section>
+  <section><h2>What the sales team can do</h2><p>Starting with accounts that closed, the team can query firms with similar characteristics and estimate the size of that market from the same tables. When a contact changes jobs, the workflow can enroll them in the appropriate outreach sequence within days of the move.</p></section>
   <section><h2>Tools used</h2><p>Supabase, PostgreSQL, TypeScript / Deno, HubSpot API, Apollo</p><p><a href="/services/hubspot-integrations/">HubSpot CRM Automation &amp; Integrations</a></p><p><a href="/work/#log">Browse the work log</a></p></section>
   <section class="panel">
     <h2>Discuss your project</h2>

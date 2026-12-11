@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://failloudly.com/</loc></url>
+  <url><loc>https://failloudly.com/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://failloudly.com/services/zapier-automation/</loc></url>
   <url><loc>https://failloudly.com/services/make-automation/</loc></url>
   <url><loc>https://failloudly.com/services/zoho-crm/</loc></url>
-  <url><loc>https://failloudly.com/services/hubspot-integrations/</loc></url>
+  <url><loc>https://failloudly.com/services/hubspot-integrations/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://failloudly.com/services/smartsuite-automation/</loc></url>
   <url><loc>https://failloudly.com/services/google-apps-script/</loc></url>
-  <url><loc>https://failloudly.com/services/api-integrations/</loc></url>
+  <url><loc>https://failloudly.com/services/api-integrations/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://failloudly.com/services/</loc></url>
   <url><loc>https://failloudly.com/services/automation-maintenance/</loc></url>
-  <url><loc>https://failloudly.com/services/automation-troubleshooting</loc></url>
+  <url><loc>https://failloudly.com/services/automation-troubleshooting</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://failloudly.com/services/automation-migration</loc></url>
   <url><loc>https://failloudly.com/services/crm-integration</loc></url>
   <url><loc>https://failloudly.com/services/sales-automation</loc></url>
@@ -18,11 +18,11 @@
   <url><loc>https://failloudly.com/work/zoho-pledges/</loc></url>
   <url><loc>https://failloudly.com/work/apps-script-client-intake/</loc></url>
   <url><loc>https://failloudly.com/work/smartsuite-production/</loc></url>
-  <url><loc>https://failloudly.com/work/hubspot-enrichment/</loc></url>
-  <url><loc>https://failloudly.com/pricing/</loc></url>
-  <url><loc>https://failloudly.com/work/</loc></url>
+  <url><loc>https://failloudly.com/work/hubspot-enrichment/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://failloudly.com/pricing/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://failloudly.com/work/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://failloudly.com/contact/</loc></url>
-  <url><loc>https://failloudly.com/demo/</loc></url>
+  <url><loc>https://failloudly.com/demo/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://failloudly.com/about/</loc></url>
   <url><loc>https://failloudly.com/book/</loc></url>
 </urlset>
