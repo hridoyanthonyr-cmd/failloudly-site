@@ -1,10 +1,5 @@
 (() => {
   const api = window.Tawk_API = window.Tawk_API || {};
-  const launcher = document.querySelector('.chat-launch');
-  api.onLoad = () => {
-    // The native launcher takes over when the widget is available on this domain.
-    if (typeof api.isChatHidden === 'function' && !api.isChatHidden()) launcher.hidden = true;
-  };
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-chat]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
