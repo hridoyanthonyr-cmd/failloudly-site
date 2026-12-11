@@ -16,7 +16,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/portfolio.css">
+<link rel="stylesheet" href="/workshop.css">
 <script src="/legacy-links.js" defer></script>
+<script src="/workshop.js" defer></script>
 </head>
 <body class="home">
 <a href="#main" class="skip-link">Skip to content</a>
@@ -26,25 +28,55 @@
   <a class="btn primary nav-cta" href="/contact/#book">Book a call <span aria-hidden="true">↗</span></a>
 </nav></header>
 <main id="main">
-  <section class="wrap home-hero">
-    <div class="hero-copy">
-      <p class="eyebrow">Hridoy Rozario · Automation engineer</p>
-      <h1>I make business systems <em>work together.</em></h1>
-      <p class="hero-description">I build CRM systems, connect tools through APIs, and fix workflows that break in production.</p>
-      <div class="actions"><a href="/contact/" class="btn primary">Discuss a project <span aria-hidden="true">↗</span></a><a href="/work/" class="text-link">View my work <span aria-hidden="true">→</span></a></div>
+  <section class="workshop" aria-labelledby="film-title">
+    <div class="workshop-screen">
+      <div class="workshop-stage">
+        <div class="workshop-visual" aria-hidden="true">
+          <img src="/workflow/poster.webp" width="880" height="550" alt="" fetchpriority="high">
+          <canvas width="880" height="550"></canvas>
+        </div>
+        <div class="workshop-copy">
+          <p class="workshop-credit">Hridoy Rozario <span>/</span> Automation engineer</p>
+          <div class="workshop-beat" data-beat="0">
+            <h1 id="film-title">Intake to<br><em>invoice.</em></h1>
+            <p>I build the software that connects your business tools. Follow a workflow I built for an interior design studio.</p>
+          </div>
+          <div class="workshop-beat" data-beat="1" hidden>
+            <h2>One form.<br><em>One record.</em></h2>
+            <p>The client submits an intake form. Apps Script uses that record to create a project folder in Google Drive.</p>
+          </div>
+          <div class="workshop-beat" data-beat="2" hidden>
+            <h2>Ready to<br><em>sign.</em></h2>
+            <p>The same details fill a contract in Google Docs. The link goes back into the studio’s spreadsheet.</p>
+          </div>
+          <div class="workshop-beat" data-beat="3" hidden>
+            <h2>Signed.<br><em>Drafted.</em></h2>
+            <p>Once the client signs, the workflow creates a QuickBooks customer and prepares a draft invoice for review.</p>
+          </div>
+          <div class="workshop-beat" data-beat="4" hidden>
+            <h2>Behind<br><em>the build.</em></h2>
+            <p>The studio runs this workflow from one Google Sheet. See how I connected its forms, documents and billing.</p>
+          </div>
+          <a class="workshop-case" href="/work/apps-script-client-intake/">Read the studio case study</a>
+        </div>
+      </div>
+      <div class="workshop-controls">
+        <span class="scroll-instruction">Scroll to run the workflow</span>
+        <div class="workshop-track" aria-hidden="true"><span></span></div>
+        <a href="#selected-work">Skip to selected work</a>
+      </div>
     </div>
-    <div class="hero-art"><img src="/engineering-hero.webp" alt="" width="1200" height="900" fetchpriority="high"><a href="/demo/" class="hero-art-link">See the workflow demo <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <section class="wrap home-work" aria-labelledby="selected-work">
+    <div class="section-title"><h2 id="selected-work" tabindex="-1">Selected work</h2><a href="/work/" class="text-link">All projects <span aria-hidden="true">→</span></a></div>
+    <div class="work-grid">
+      <article class="project-card"><p class="eyebrow">Google Apps Script · QuickBooks</p><h3>From client intake to a draft invoice</h3><p>A spreadsheet CRM prepares the contract. A signature triggers a draft invoice in QuickBooks.</p><a href="/work/apps-script-client-intake/">Read case study <span aria-hidden="true">↗</span></a></article>
+      <article class="project-card"><p class="eyebrow">SmartSuite · Production operations</p><h3>From a signed sale to shop-floor handoff</h3><p>Linked records carry a job through finishing, inspection, and assembly.</p><a href="/work/smartsuite-production/">Read case study <span aria-hidden="true">↗</span></a></article>
+    </div>
   </section>
   <div class="wrap proof-strip" aria-label="Professional track record">
     <span><strong>51</strong> client contracts</span><span><strong>6,762</strong> hours billed</span><a href="https://www.upwork.com/freelancers/~01dad7ca23c9f6bd7c"><strong>100%</strong> Upwork job success <span aria-hidden="true">↗</span></a>
   </div>
-  <section class="wrap home-work" aria-labelledby="selected-work">
-    <div class="section-title"><h2 id="selected-work">Selected work</h2><a href="/work/" class="text-link">All projects <span aria-hidden="true">→</span></a></div>
-    <div class="work-grid">
-      <article class="project-card"><p class="eyebrow">SmartSuite · Production operations</p><h3>From a signed sale to shop-floor handoff</h3><p>Linked records carry a job through finishing, inspection, and assembly.</p><a href="/work/smartsuite-production/">Read case study <span aria-hidden="true">↗</span></a></article>
-      <article class="project-card"><p class="eyebrow">Google Apps Script · QuickBooks</p><h3>From client intake to a draft invoice</h3><p>One intake triggers folders, contracts, and billing records.</p><a href="/work/apps-script-client-intake/">Read case study <span aria-hidden="true">↗</span></a></article>
-    </div>
-  </section>
 </main>
 <footer class="site-footer"><div class="wrap footer-layout">
   <div><a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"></span>Fail Loudly</a><p>Hridoy Rozario · Integration &amp; automation engineer</p></div>

@@ -1,11 +1,11 @@
 :root {
-  --ground: #f7f5ef;
-  --panel: #fffdf8;
-  --line: #d7d2c7;
-  --ink: #232520;
-  --ink-dim: #53554c;
-  --alert: #8c4a0f;
-  --accent: #eab86e;
+  --ground: #f6f6f2;
+  --panel: #ffffff;
+  --line: #cacdca;
+  --ink: #172022;
+  --ink-dim: #485357;
+  --alert: #a7311d;
+  --accent: #ff694f;
   --sans: "DM Sans", system-ui, sans-serif;
   --display: "Instrument Serif", Georgia, serif;
   --mono: ui-monospace, monospace;
@@ -35,16 +35,7 @@ h1, h2, h3 { margin: 0; line-height: 1.08; }
 h1, h2 { font-family: var(--display); font-weight: 400; }
 main { min-height: 55vh; }
 main:not(.wrap) { margin: 0; }
-.home-hero { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1fr); align-items: center; gap: clamp(30px, 5vw, 78px); padding-block: clamp(32px, 5.5vw, 86px) 36px; }
-.hero-copy { padding: 18px 0; }
 .eyebrow, .page-context { margin: 0 0 15px; color: var(--alert); font: 700 11px/1.5 var(--sans); text-transform: uppercase; letter-spacing: .13em; }
-.home h1 { font-size: clamp(52px, 6.6vw, 96px); letter-spacing: -.045em; line-height: .9; max-width: 13ch; }
-.home h1 em { color: var(--alert); font-weight: 400; }
-.hero-description { margin: 24px 0; max-width: 36ch; color: var(--ink-dim); font-size: clamp(16px, 1.6vw, 20px); }
-.hero-art { position: relative; background: #292a23; }
-.hero-art img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.hero-art-link { position: absolute; bottom: 14px; right: 14px; padding: 7px 10px; background: #232520f0; border: 1px solid #ffffff50; color: #fffdf8; font-size: 13px; font-weight: 600; text-decoration: none; }
-.hero-art-link:hover { background: #453b2f; }
 .proof-strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 30px; border-block: 1px solid var(--line); padding-block: 19px; font-size: 14px; color: var(--ink-dim); }
 .proof-strip strong { color: var(--ink); margin-right: 4px; }
 .home-work { padding-block: 54px 74px; }
@@ -103,7 +94,6 @@ main .panel { margin-block: 22px; }
   .site-nav { display: grid; grid-template-columns: 1fr auto; gap: 11px; padding-block: 12px; }
   .nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 10px; }
   .nav-cta { min-height: 39px; }
-  .home-hero { grid-template-columns: 1fr; gap: 12px; padding-top: 10px; }
   .work-grid, .prices, .service-list, .rates { grid-template-columns: 1fr; }
   .page-intro { padding-block: 32px 20px; }
 }
