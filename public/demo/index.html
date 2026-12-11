@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside an integration | Fail Loudly</title>
+<meta name="description" content="Follow a CRM webhook, rate limit, retry and successful recovery in a scroll-driven workflow demo.">
+<link rel="canonical" href="https://failloudly.com/demo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio.css">
+<link rel="stylesheet" href="/cinematic.css">
+<script src="/cinematic.js" defer></script>
+</head>
+<body class="demo-page">
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="site-header"><nav class="wrap site-nav" aria-label="Main navigation">
+  <a class="wordmark" href="/" aria-label="Fail Loudly home"><span class="brand-mark" aria-hidden="true"></span>Fail Loudly</a>
+  <div class="nav-links"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></div>
+  <a class="btn primary nav-cta" href="/contact/#book">Book a call <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<div class="wrap page-intro"><h1>Inside an integration</h1><p class="lede">Follow a lead through a rate limit and see how a retry queue recovers the workflow without creating a duplicate.</p></div>
+<div class="cinematic" hidden aria-labelledby="cinematic-title">
+  <div class="cinematic-frame">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cinematic-copy">
+      <h2 id="cinematic-title">Hridoy Rozario · Integration &amp; Automation Engineer</h2>
+      <ol class="cinematic-chapters">
+        <li><b>01 / Webhook received</b><strong>A lead comes in.</strong><p>A webhook validates the payload and queues the lead for a CRM update.</p></li>
+        <li><b>02 / Rate limit detected</b><strong>The CRM says wait.</strong><p>The API returns HTTP 429. The workflow records the failure and schedules a retry.</p></li>
+        <li><b>03 / Retry dispatched</b><strong>The queue takes over.</strong><p>After the cooldown, a worker retries the request using the original event ID.</p></li>
+        <li><b>04 / Record synchronized</b><strong>The lead lands once.</strong><p>The worker updates the matching contact, confirms success, and records the recovery.</p></li>
+      </ol>
+    </div>
+    <div class="cinematic-controls">
+      <span aria-hidden="true">↓ Scroll inside the integration</span>
+      <a href="#site-content">Skip to content</a>
+    </div>
+    <div class="cinematic-progress" aria-hidden="true"></div>
+  </div>
+</div>
+
+<section id="site-content" class="wrap demo-explanation"><h2>How the workflow recovers</h2><p>A webhook validates the payload and queues the lead. When the CRM API returns HTTP 429, the worker waits and retries using the original event ID. The matching CRM record updates once, and the recovery is logged.</p><a class="btn primary" href="/services/api-integrations/">Explore API integration services ↗</a></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-layout">
+  <div><a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"></span>Fail Loudly</a><p>Hridoy Rozario · Integration &amp; automation engineer</p></div>
+  <div class="footer-links"><a href="mailto:hridoy@failloudly.com">Email</a><a href="https://www.linkedin.com/in/hridoy-anthony-rozario/">LinkedIn</a><a href="https://github.com/hridoyanthonyr-cmd">GitHub</a></div>
+</div></footer>
+</body>
+</html>

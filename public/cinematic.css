@@ -79,3 +79,7 @@
 @media (prefers-reduced-motion: reduce) {
   .cinematic { display: none; }
 }
+.demo-page .cinematic { background: #20231c; }
+.demo-page .cinematic-frame { top: 0; height: 100svh; background: radial-gradient(ellipse at 68% 47%, #595443, #21231c 72%); }
+.demo-page .cinematic-copy h2, .demo-page .cinematic-chapters b { color: #ffd08c; }
+.demo-page .cinematic-progress { background: #eab86e; }

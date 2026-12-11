@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected work | Fail Loudly</title>
+<meta name="description" content="Real client projects in CRM, API integration, data migration and automation repair.">
+<link rel="canonical" href="https://failloudly.com/work/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio.css">
+<script src="/legacy-links.js" defer></script>
+</head>
+<body class="work-page">
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="site-header"><nav class="wrap site-nav" aria-label="Main navigation">
+  <a class="wordmark" href="/" aria-label="Fail Loudly home"><span class="brand-mark" aria-hidden="true"></span>Fail Loudly</a>
+  <div class="nav-links"><a href="/services/">Services</a><a href="/work/" aria-current="page">Work</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></div>
+  <a class="btn primary nav-cta" href="/contact/#book">Book a call <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main" class="wrap">
+<div class="page-intro"><h1>Selected work</h1><p class="lede">What clients needed, how I approached it, and what shipped.</p></div>
+<div class="work-grid featured-projects">
+  <article class="project-card"><p class="eyebrow">SmartSuite</p><h2>Production handoffs</h2><p>A won sale starts the right work at each stage of the shop.</p><a href="/work/smartsuite-production/">Read case study ↗</a></article>
+  <article class="project-card"><p class="eyebrow">Google Apps Script · QuickBooks</p><h2>Client intake</h2><p>From intake and contract generation to customer and invoice creation.</p><a href="/work/apps-script-client-intake/">Read case study ↗</a></article>
+  <article class="project-card"><p class="eyebrow">Zoho CRM · Zoho Books</p><h2>Pledge tracking</h2><p>Track pledges, follow up on unpaid donations, and issue receipts.</p><a href="/work/zoho-pledges/">Read case study ↗</a></article>
+  <article class="project-card"><p class="eyebrow">HubSpot</p><h2>Contact enrichment</h2><p>Keep CRM records useful for the teams that act on them.</p><a href="/work/hubspot-enrichment/">Read case study ↗</a></article>
+</div>
+<h2 class="work-log-title">Project log</h2>
+<section id="log">
+    <p class="intro">Every entry is real work for a real client, described without naming them. Builds show what was asked for and what shipped; repairs show the symptom, the cause, and the fix.</p>
+
+    <div class="incidents">
+      <details id="work-01">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind build">build</span>01 · community nonprofit · zoho crm</div>
+            <div class="inc-title">A fundraising system that chases its own pledges</div>
+          </div>
+          <div class="inc-meta"><span class="pill">shipped</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Brief</span><p>Donations were tracked differently depending on who entered them, and pledges sat at 90% forever because the follow-up date lived in someone's head.</p></div>
+          <div class="field"><span class="k">Approach</span><p>One pipeline was doing three jobs. There was no stage meaning &ldquo;promised but unpaid&rdquo;, so nothing could chase itself and every forecast was wrong.</p></div>
+          <div class="field"><span class="k">Result</span><p>Three linked pipelines that hand records to each other. Committing to a pledge creates the donation record with donor, family, campaign and solicitor carried across; it chases itself a week before the due date and marks itself lapsed after thirty days unpaid. Zoho Books issues the receipt.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">Zoho CRM</span><span class="chip">Zoho Books</span><span class="chip">Blueprints</span><span class="chip">Pipeline design</span></div>
+        <p class="inc-stack"><a class="case-link" href="/work/zoho-pledges/">Read the case study →</a></p>
+      </details>
+      <details id="work-02">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind repair">repair</span>02 · roofing contractor · smartsuite</div>
+            <div class="inc-title">A scheduling job creating a duplicate every night</div>
+          </div>
+          <div class="inc-meta"><span class="pill sev">was critical</span><span class="pill">fixed</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Symptom</span><p>Records multiplying nightly. Automations referencing fields that no longer existed. Two rules writing the same field in an order nobody controlled.</p></div>
+          <div class="field"><span class="k">Diagnosis</span><p>Years of additions with no audit. The record-creating automations had no lookup in front of them, so every re-run made another copy.</p></div>
+          <div class="field"><span class="k">Fix</span><p>Audited every automation across three solutions, removed the broken and the redundant, made creation idempotent — update if it exists, create if it doesn't — and documented what remained in a register the client can read.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">SmartSuite</span><span class="chip">Automation audit</span><span class="chip">Idempotency</span><span class="chip">Documentation</span></div>
+      </details>
+      <details id="work-03">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind repair">repair</span>03 · device fleet operator · bi pipeline</div>
+            <div class="inc-title">A backfill that silently stopped the live feed</div>
+          </div>
+          <div class="inc-meta"><span class="pill">fixed</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Symptom</span><p>A dashboard tracking device activity stopped updating for two days. Separately, the same device was recording several &ldquo;last seen&rdquo; timestamps per day when the design allowed one.</p></div>
+          <div class="field"><span class="k">Diagnosis</span><p>Two faults. Historical data had been loaded without updating the script handling current data, and the daily snapshot job was running more than once, duplicating rows per device.</p></div>
+          <div class="field"><span class="k">Fix</span><p>Restored the live feed by reinstating the missing trigger, changed the snapshot to run once daily and screen historical rows, then reconciled the report pages so one is authoritative rather than three disagreeing.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">Looker Studio</span><span class="chip">Scheduled jobs</span><span class="chip">Deduplication</span><span class="chip">Data warehouse</span></div>
+      </details>
+      <details id="work-04">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind build">build</span>04 · interior design studio · apps script</div>
+            <div class="inc-title">A CRM inside the spreadsheet she already used</div>
+          </div>
+          <div class="inc-meta"><span class="pill">shipped</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Brief</span><p>Every new client meant manually creating a Drive folder, copying a contract template, retyping their details into it and remembering to send an intake form.</p></div>
+          <div class="field"><span class="k">Approach</span><p>Not a tooling gap — a preference. She was never going to adopt a CRM, and saying so was advice she would never take.</p></div>
+          <div class="field"><span class="k">Result</span><p>Built the CRM inside the spreadsheet. A dashboard is the only sheet she touches; a button emails a pre-filled intake form, and the submission provisions the Drive folder, merges the contract, writes the link back and advances the record. Contract signed then creates the customer and draft invoice in QuickBooks.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">Google Apps Script</span><span class="chip">Drive / Docs API</span><span class="chip">Zapier</span><span class="chip">QuickBooks</span></div>
+        <p class="inc-stack"><a class="case-link" href="/work/apps-script-client-intake/">Read the case study →</a></p>
+      </details>
+      <details id="work-05">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind build">build</span>05 · roofing contractor · reporting</div>
+            <div class="inc-title">Reporting rebuilt around fixed periods</div>
+          </div>
+          <div class="inc-meta"><span class="pill">shipped</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Brief</span><p>The numbers existed but every figure was rolling, so nobody could answer whether this week beat last — and so nobody used them.</p></div>
+          <div class="field"><span class="k">Approach</span><p>A dashboard that can't be compared to anything is decoration. The metrics also weren't decisions: they measured activity rather than what the business steers on.</p></div>
+          <div class="field"><span class="k">Result</span><p>One snapshot tab per department and one company trend view, on metrics that are decisions: quoting turnaround in days, quote-to-job conversion, percentage of enquiries followed up, revenue per team day attended, and invoices aging past thirty days.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">SmartSuite</span><span class="chip">Formula fields</span><span class="chip">Dashboards</span><span class="chip">Looker Studio</span></div>
+      </details>
+      <details id="work-06">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind build">build</span>06 · community nonprofit · zoho crm</div>
+            <div class="inc-title">Relationship history as a first-class record</div>
+          </div>
+          <div class="inc-meta"><span class="pill">shipped</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Brief</span><p>Case managers were tracking years of relationship in task notes. Closing the task lost the history.</p></div>
+          <div class="field"><span class="k">Approach</span><p>Tasks were being used for two incompatible things at once — what to do next, and what already happened.</p></div>
+          <div class="field"><span class="k">Result</span><p>A separate module for things that actually happened — a meal, a call, an event, a class — linked to the person, household, case manager and event. Each manager got a caseload view of their own people and a next-seven-days list. Tasks went back to being future actions.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">Zoho CRM</span><span class="chip">Custom modules</span><span class="chip">Role-based views</span></div>
+      </details>
+      <details id="work-07">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind build">build</span>07 · millwork shop · smartsuite</div>
+            <div class="inc-title">Production stages that hand work along</div>
+          </div>
+          <div class="inc-meta"><span class="pill">shipped</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Brief</span><p>Sales closed in one system, production tracked in another, and each shop stage recorded wherever it happened to land.</p></div>
+          <div class="field"><span class="k">Approach</span><p>There were no handoffs. Every stage transition depended on a person remembering to make it.</p></div>
+          <div class="field"><span class="k">Result</span><p>Each stage now opens the next. A won sale opens a project carrying scope, drawings and install dates; ready-for-finishing opens a finishing record with its inspection checklist; completing it advances the parent and opens assembly, touch-ups, then photography.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">SmartSuite</span><span class="chip">Linked records</span><span class="chip">Status handoffs</span><span class="chip">Checklists</span></div>
+        <p class="inc-stack"><a class="case-link" href="/work/smartsuite-production/">Read the case study →</a></p>
+      </details>
+      <details id="work-08">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind build">build</span>08 · community nonprofit · zoho forms</div>
+            <div class="inc-title">One registration form, four linked records</div>
+          </div>
+          <div class="inc-meta"><span class="pill">shipped</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Brief</span><p>Family registration arrived as a form and left as retyping — a household, a parent, one record per child and an enrolment, all keyed by hand.</p></div>
+          <div class="field"><span class="k">Approach</span><p>The form created blindly. With no identity field, nothing could recognise a family that had registered before, so returners duplicated.</p></div>
+          <div class="field"><span class="k">Result</span><p>A single submission mapped onto all four records, matched on email so returning families update instead of duplicating. The enrolment can't advance to registered until every child attached to it has verified forms — one child or five, same rule.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">Zoho Forms</span><span class="chip">Zoho CRM</span><span class="chip">Deduplication</span><span class="chip">Data migration</span></div>
+      </details>
+      <details id="work-09">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind build">build</span>09 · healthcare staffing saas · zoho sign</div>
+            <div class="inc-title">Contracts and billing that stop being retyped</div>
+          </div>
+          <div class="inc-meta"><span class="pill">shipped</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Brief</span><p>Signing a new facility meant typing the same entity details into an order form, an exhibit and an invoice — three chances to get it wrong.</p></div>
+          <div class="field"><span class="k">Approach</span><p>The documents were disconnected from the records that already held the data.</p></div>
+          <div class="field"><span class="k">Result</span><p>Signature documents mapped back to CRM fields — parent entity, state, address and signer on the order form; each facility's trading name, entity and monthly fee on the exhibit — with tiered subscription products behind them. Contract signed provisions the customer and a draft invoice, link written back.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">Zoho Sign</span><span class="chip">Zoho CRM</span><span class="chip">QuickBooks</span><span class="chip">Subscription billing</span></div>
+      </details>
+      <details id="work-10">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind build">build</span>10 · roofing contractor · lifecycle</div>
+            <div class="inc-title">Dead quotes leave the pipeline on a clock</div>
+          </div>
+          <div class="inc-meta"><span class="pill">shipped</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Brief</span><p>Quotes that had gone quiet months earlier still counted as open, making every conversion figure a fiction.</p></div>
+          <div class="field"><span class="k">Approach</span><p>No exit condition. Nothing ever left the pipeline unless a person decided it was dead.</p></div>
+          <div class="field"><span class="k">Result</span><p>Time-based exits — 24 hours after follow-ups complete, 72 at terms-sent — copy the record into a nurture board with a link back and remove it from the pipeline. The board tracks last visit, call and seasonal email, and calculates who is due next.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">SmartSuite</span><span class="chip">Time-based triggers</span><span class="chip">Lifecycle routing</span></div>
+      </details>
+      <details id="work-11">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind build">build</span>11 · marketing agency · freshsales + xero</div>
+            <div class="inc-title">Deal and invoice signals pushed to where the team works</div>
+          </div>
+          <div class="inc-meta"><span class="pill">shipped</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Brief</span><p>An agency wanted to know when deals moved and when invoices went overdue, without anyone opening the CRM or the accounting system to check.</p></div>
+          <div class="field"><span class="k">Approach</span><p>The data existed in two systems nobody watched. Notifications also needed enough context to be actionable — a name alone tells you nothing.</p></div>
+          <div class="field"><span class="k">Result</span><p>Won-deal alerts pushed into Slack carrying employee size, business type, city, state and products, then the same pattern inverted for lost deals with the reason attached. Overdue invoices from the accounting system raised automatically as tasks in the team's project tool.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">Freshsales</span><span class="chip">Xero</span><span class="chip">Slack API</span><span class="chip">ClickUp</span><span class="chip">Zapier</span></div>
+      </details>
+      <details id="work-12">
+        <summary>
+          <div>
+            <div class="inc-id"><span class="kind build">build</span>12 · outbound sales team · supabase</div>
+            <div class="inc-title">A contact database built from APIs, not bought lists</div>
+          </div>
+          <div class="inc-meta"><span class="pill">shipped</span><span class="chev">›</span></div>
+        </summary>
+        <div class="inc-body">
+          <div class="field"><span class="k">Brief</span><p>An outbound team working from purchased lists with no way to tell which accounts resembled the ones that actually closed.</p></div>
+          <div class="field"><span class="k">Approach</span><p>Bought data goes stale and can't be reasoned about. The useful version is built from enrichment APIs and kept current, with identity resolved so the same person doesn't appear three times.</p></div>
+          <div class="field"><span class="k">Result</span><p>A Postgres database assembled from enrichment APIs — profiles deduplicated, firmographics attached, lookalike sets derived by query from closed accounts, and total-addressable-market analysis run off the same tables. Job-change detection enrolls a contact into the right sequence within days of them moving.</p></div>
+        </div>
+        <div class="inc-stack"><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">TypeScript / Deno</span><span class="chip">HubSpot API</span><span class="chip">Apollo</span></div>
+        <p class="inc-stack"><a class="case-link" href="/work/hubspot-enrichment/">Read the case study →</a></p>
+      </details>
+
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap footer-layout">
+  <div><a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"></span>Fail Loudly</a><p>Hridoy Rozario · Integration &amp; automation engineer</p></div>
+  <div class="footer-links"><a href="mailto:hridoy@failloudly.com">Email</a><a href="https://www.linkedin.com/in/hridoy-anthony-rozario/">LinkedIn</a><a href="https://github.com/hridoyanthonyr-cmd">GitHub</a></div>
+</div></footer>
+</body>
+</html>
