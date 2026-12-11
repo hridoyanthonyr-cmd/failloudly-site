@@ -16,18 +16,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/seo-pages.css">
+<link rel="stylesheet" href="/site-motion.css">
+<link rel="stylesheet" href="/portfolio.css">
+<script src="/site-motion.js" defer></script>
 </head>
-<body>
+<body class="case-study">
 <header><nav class="wrap" aria-label="Main navigation">
-  <a class="mark" href="/">fail<span>loudly</span></a>
+  <a class="mark" href="/" aria-label="Fail Loudly home">Fail<span>Loudly</span></a>
   <a href="/services/">Services</a>
-  <a href="/#log">Work</a>
+  <a href="/#selected-work">Work</a>
   <a href="/#pricing">Pricing</a>
-  <a href="/#contact">Contact</a>
+  <a class="nav-contact" href="/#contact">Discuss a project</a>
 </nav></header>
 <main class="wrap">
+  <div class="page-intro">
+    <p class="page-context">Case study</p>
   <h1>HubSpot API and Supabase Contact Database</h1>
   <p class="lede">How an outbound team used enrichment APIs and PostgreSQL to build a contact database and track job changes.</p>
+  </div>
   <section><h2>Brief</h2><p>An outbound team working from purchased lists with no way to tell which accounts resembled the ones that actually closed.</p></section>
   <section><h2>Approach</h2><p>Bought data goes stale and can't be reasoned about. The useful version is built from enrichment APIs and kept current, with identity resolved so the same person doesn't appear three times.</p></section>
   <section><h2>What shipped</h2><p>A Postgres database assembled from enrichment APIs — profiles deduplicated, firmographics attached, lookalike sets derived by query from closed accounts, and total-addressable-market analysis run off the same tables. Job-change detection enrolls a contact into the right sequence within days of them moving.</p></section>

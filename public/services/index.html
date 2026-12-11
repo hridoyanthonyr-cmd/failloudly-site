@@ -16,18 +16,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/seo-pages.css">
+<link rel="stylesheet" href="/site-motion.css">
+<link rel="stylesheet" href="/portfolio.css">
+<script src="/site-motion.js" defer></script>
 </head>
-<body>
+<body class="services-hub">
 <header><nav class="wrap" aria-label="Main navigation">
-  <a class="mark" href="/">fail<span>loudly</span></a>
+  <a class="mark" href="/" aria-label="Fail Loudly home">Fail<span>Loudly</span></a>
   <a href="/services/">Services</a>
-  <a href="/#log">Work</a>
+  <a href="/#selected-work">Work</a>
   <a href="/#pricing">Pricing</a>
-  <a href="/#contact">Contact</a>
+  <a class="nav-contact" href="/#contact">Discuss a project</a>
 </nav></header>
 <main class="wrap">
+  <div class="page-intro">
+    <p class="page-context">Services</p>
   <h1>Automation &amp; Integration Services</h1>
   <p class="lede">CRM builds, workflow automation and custom integrations for service teams. Explore the tools I work with and find help building or repairing a workflow.</p>
+  </div>
+  <div class="service-filter" hidden>
+    <label for="service-search">Find a service</label>
+    <input id="service-search" type="search" placeholder="Try HubSpot, migration or billing">
+    <span role="status"></span>
+  </div>
   <ul class="service-list">
     <li class="panel"><a href="/services/zapier-automation/">Zapier Automation Services</a><p>Build or repair Zapier workflows for lead routing, CRM updates and billing handoffs.</p></li>
     <li class="panel"><a href="/services/make-automation/">Make.com Automation Services</a><p>Build and troubleshoot Make.com scenarios for multi-step workflows, data routing and scheduled syncs.</p></li>

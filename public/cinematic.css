@@ -1,0 +1,81 @@
+.cinematic {
+  --cinematic-header: 60px;
+  --cinematic-progress: 0;
+  height: 390svh;
+  background: #0b1539;
+}
+
+.cinematic-frame {
+  position: sticky;
+  top: var(--cinematic-header);
+  height: calc(100svh - var(--cinematic-header));
+  overflow: clip;
+  isolation: isolate;
+  color: #f5f9ff;
+  background: radial-gradient(ellipse at 68% 47%, #284ca1, #0b1539 70%);
+}
+
+.cinematic canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.cinematic-copy {
+  position: absolute;
+  z-index: 1;
+  top: 16%;
+  left: max(24px, calc((100% - 1130px) / 2));
+  width: min(39%, 470px);
+  text-shadow: 0 2px 22px #0b1539;
+}
+
+.cinematic-copy h2 {
+  margin: 0 0 20px;
+  font: 500 13px/1.5 var(--mono);
+  color: #8affd5;
+}
+
+.cinematic-chapters { margin: 0; padding: 0; list-style: none; }
+.cinematic-chapters b { color: #8affd5; font: 600 14px/1.6 var(--mono); }
+.cinematic-chapters strong {
+  display: block;
+  margin-top: 6px;
+  font: 700 clamp(38px, 5.2vw, 82px)/.98 var(--sans);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.cinematic-chapters p {
+  max-width: 32ch;
+  margin-top: 20px;
+  color: #d5e0fc;
+  font-size: clamp(14px, 1.5vw, 19px);
+}
+
+.cinematic-controls {
+  position: absolute;
+  inset: auto max(24px, calc((100% - 1130px) / 2)) 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #d5e0fc;
+  font: 12px/1.5 var(--mono);
+}
+.cinematic-controls a { color: #f5f9ff; }
+.cinematic-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #7cffd2;
+  transform: scaleX(var(--cinematic-progress));
+  transform-origin: left center;
+}
+#site-content { scroll-margin-top: 100px; }
+
+@media (max-width: 680px) {
+  .cinematic { height: 360svh; }
+  .cinematic-copy { top: 7%; width: calc(100% - 48px); }
+  .cinematic-copy h2 { margin-bottom: 12px; }
+  .cinematic-chapters strong { font-size: clamp(32px, 8vw, 54px); }
+  .cinematic-chapters p { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic { display: none; }
+}

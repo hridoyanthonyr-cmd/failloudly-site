@@ -16,18 +16,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/seo-pages.css">
+<link rel="stylesheet" href="/site-motion.css">
+<link rel="stylesheet" href="/portfolio.css">
+<script src="/site-motion.js" defer></script>
 </head>
-<body>
+<body class="case-study">
 <header><nav class="wrap" aria-label="Main navigation">
-  <a class="mark" href="/">fail<span>loudly</span></a>
+  <a class="mark" href="/" aria-label="Fail Loudly home">Fail<span>Loudly</span></a>
   <a href="/services/">Services</a>
-  <a href="/#log">Work</a>
+  <a href="/#selected-work">Work</a>
   <a href="/#pricing">Pricing</a>
-  <a href="/#contact">Contact</a>
+  <a class="nav-contact" href="/#contact">Discuss a project</a>
 </nav></header>
 <main class="wrap">
+  <div class="page-intro">
+    <p class="page-context">Case study</p>
   <h1>Google Sheets CRM and Client Intake</h1>
   <p class="lede">How an interior design studio connected Google Sheets, Drive, contracts and QuickBooks with Apps Script and Zapier.</p>
+  </div>
   <section><h2>Brief</h2><p>Every new client meant manually creating a Drive folder, copying a contract template, retyping their details into it and remembering to send an intake form.</p></section>
   <section><h2>Approach</h2><p>Not a tooling gap — a preference. She was never going to adopt a CRM, and saying so was advice she would never take.</p></section>
   <section><h2>What shipped</h2><p>Built the CRM inside the spreadsheet. A dashboard is the only sheet she touches; a button emails a pre-filled intake form, and the submission provisions the Drive folder, merges the contract, writes the link back and advances the record. Contract signed then creates the customer and draft invoice in QuickBooks.</p></section>

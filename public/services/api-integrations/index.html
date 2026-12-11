@@ -16,18 +16,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/seo-pages.css">
+<link rel="stylesheet" href="/site-motion.css">
+<link rel="stylesheet" href="/portfolio.css">
+<script src="/site-motion.js" defer></script>
 </head>
-<body>
+<body class="service-detail">
 <header><nav class="wrap" aria-label="Main navigation">
-  <a class="mark" href="/">fail<span>loudly</span></a>
+  <a class="mark" href="/" aria-label="Fail Loudly home">Fail<span>Loudly</span></a>
   <a href="/services/">Services</a>
-  <a href="/#log">Work</a>
+  <a href="/#selected-work">Work</a>
   <a href="/#pricing">Pricing</a>
-  <a href="/#contact">Contact</a>
+  <a class="nav-contact" href="/#contact">Discuss a project</a>
 </nav></header>
 <main class="wrap">
+  <div class="page-intro">
+    <p class="page-context"><a href="/services/">Services</a> / Automation &amp; integrations</p>
   <h1>Custom API Integration Services</h1>
   <p class="lede">Connect business tools with REST APIs and webhooks, including CRM, billing and database syncs.</p>
+  </div>
   <section><h2>Define the sync and its source of truth</h2><p>Map fields and identifiers across both systems. Decide what should happen when a record changes, disappears or arrives out of order.</p></section>
   <section><h2>Plan for failures and replays</h2><p>Choose webhook delivery or scheduled polling based on the APIs you have. Define handling for pagination, rate limits, retries and duplicate events, and agree how failures will be reported.</p></section>
   <section><h2>Bring the two systems</h2><p>Share their names, the objects that should move, typical volumes and any public API documentation. Credentials can be arranged after scoping.</p></section>
