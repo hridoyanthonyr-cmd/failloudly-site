@@ -2,9 +2,9 @@ const previousSections = {
   tracks: '/services/',
   maintenance: '/services/automation-maintenance/',
   pricing: '/pricing/',
-  process: '/contact/',
+  process: '/about/#process',
   log: '/work/#log',
-  book: '/contact/#book',
+  book: '/book/',
   contact: '/contact/'
 };
 
